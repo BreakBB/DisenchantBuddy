@@ -18,6 +18,7 @@ ignore = {
 globals = {
     "Auctionator",
     "TSM_API",
+    "OEMarketInfo",
     "CreateFrame",
     "C_CurrencyInfo",
     "C_Item",

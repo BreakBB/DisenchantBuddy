@@ -23,6 +23,15 @@ local sources = {
             return (TSM_API.GetCustomPriceValue("DBMarket", "i:" .. itemId))
         end,
     },
+    {
+        isAvailable = function()
+            return OEMarketInfo ~= nil and OEMarketInfo(0)
+        end,
+        getPrice = function(itemId)
+            local info = OEMarketInfo(itemId)
+            return info and info.market
+        end,
+    },
 }
 
 ---@return boolean

@@ -4,7 +4,7 @@
 ## Notes: A lightweight addon to show disenchant results on item tooltips.
 ## SavedVariables: DisenchantBuddy_Profile
 ## Version: 2.9.0
-## OptionalDeps: Auctionator, TradeSkillMaster
+## OptionalDeps: Auctionator, TradeSkillMaster, OribosExchange
 ## IconTexture: Interface\AddOns\DisenchantBuddy\logo.png
 ## Category: Professions
 ## Category-deDE: Berufe
