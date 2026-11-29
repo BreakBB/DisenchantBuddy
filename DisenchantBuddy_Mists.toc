@@ -23,6 +23,7 @@
 GameVersions.lua
 Materials.lua
 Locales/Locales.xml
+PriceSources.lua
 GetTooltipLineData.lua
 AddDisenchantInfo.lua
 DisenchantResults/Uncommon.lua
