@@ -77,6 +77,7 @@ describe("AddDisenchantInfo", function()
         DisenchantBuddy = {}
         -- We use `loadfile` over `require` to be able to hand in our own environment
         loadfile("Materials.lua")("DisenchantBuddy", DisenchantBuddy)
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("GetTooltipLineData.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("AddDisenchantInfo.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("Locales/enUS.lua")("DisenchantBuddy", DisenchantBuddy)
@@ -267,6 +268,7 @@ describe("AddDisenchantInfo", function()
                 SILVER_COIN_ICON .. " " .. math.floor((amount % 100)) .. COPPER_COIN_ICON
         end
 
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("GetTooltipLineData.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("AddDisenchantInfo.lua")("DisenchantBuddy", DisenchantBuddy)
         DisenchantBuddy.AddDisenchantInfo(gameTooltipMock, "itemLink")
@@ -310,6 +312,7 @@ describe("AddDisenchantInfo", function()
                 SILVER_COIN_ICON .. " " .. math.floor((amount % 100)) .. COPPER_COIN_ICON
         end
 
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("GetTooltipLineData.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("AddDisenchantInfo.lua")("DisenchantBuddy", DisenchantBuddy)
         DisenchantBuddy.AddDisenchantInfo(gameTooltipMock, "itemLink")
@@ -366,6 +369,7 @@ describe("AddDisenchantInfo", function()
             return tostring(amount)
         end
 
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("GetTooltipLineData.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("AddDisenchantInfo.lua")("DisenchantBuddy", DisenchantBuddy)
         DisenchantBuddy.AddDisenchantInfo(gameTooltipMock, "itemLink")
@@ -393,6 +397,7 @@ describe("AddDisenchantInfo", function()
             return tostring(amount)
         end
 
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("GetTooltipLineData.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("AddDisenchantInfo.lua")("DisenchantBuddy", DisenchantBuddy)
         DisenchantBuddy.AddDisenchantInfo(gameTooltipMock, "itemLink")

@@ -17,6 +17,7 @@ describe("GetTooltipLineData", function()
 
     before_each(function()
         DisenchantBuddy = {}
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("GetTooltipLineData.lua")("DisenchantBuddy", DisenchantBuddy)
     end)
 

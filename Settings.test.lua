@@ -23,6 +23,7 @@ describe("Settings", function()
                 ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "Average price tooltip",
             }
         }
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("Settings.lua")("DisenchantBuddy", DisenchantBuddy)
     end
 

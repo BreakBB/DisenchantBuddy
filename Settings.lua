@@ -40,7 +40,7 @@ local function CreateAuctionatorCheckbox(category, variable, key, name, tooltip)
     local setting = Settings.RegisterProxySetting(category, variable, Settings.VarType.Boolean, name, true, GetValue, SetValue)
     local initializer = Settings.CreateCheckbox(category, setting, tooltip)
     initializer:AddModifyPredicate(function()
-        return Auctionator ~= nil
+        return DisenchantBuddy.IsPriceSourceAvailable()
     end)
 end
 

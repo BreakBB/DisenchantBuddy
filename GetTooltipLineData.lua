@@ -30,14 +30,9 @@ function DisenchantBuddy.GetTooltipLineData(item, result)
         rightSide = rightSide .. " (" .. result.minQuantity .. "-" .. result.maxQuantity
     end
 
-    local auctionValue = 0
-    if Auctionator then
-        auctionValue = Auctionator.API.v1.GetAuctionPriceByItemID("DisenchantBuddy", result.itemId)
-        if auctionValue and DisenchantBuddy.IsSettingEnabled("ShowMaterialPrices") then
-            rightSide = rightSide .. " x " .. HIGHLIGHT_FONT_COLOR_CODE .. DisenchantBuddy.FormatCoin(auctionValue, 12) .. "|r"
-        else
-            rightSide = rightSide .. "x"
-        end
+    local price = DisenchantBuddy.GetMaterialPrice(result.itemId)
+    if price and DisenchantBuddy.IsSettingEnabled("ShowMaterialPrices") then
+        rightSide = rightSide .. " x " .. HIGHLIGHT_FONT_COLOR_CODE .. DisenchantBuddy.FormatCoin(price, 12) .. "|r"
     else
         rightSide = rightSide .. "x"
     end
@@ -46,6 +41,6 @@ function DisenchantBuddy.GetTooltipLineData(item, result)
     return {
         left = leftSide,
         right = rightSide,
-        auctionValue = auctionValue,
+        auctionValue = price or 0,
     }
 end
