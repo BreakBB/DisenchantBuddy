@@ -15,6 +15,14 @@ local sources = {
             return Auctionator.API.v1.GetAuctionPriceByItemID("DisenchantBuddy", itemId)
         end,
     },
+    {
+        isAvailable = function()
+            return TSM_API ~= nil
+        end,
+        getPrice = function(itemId)
+            return (TSM_API.GetCustomPriceValue("DBMarket", "i:" .. itemId))
+        end,
+    },
 }
 
 ---@return boolean

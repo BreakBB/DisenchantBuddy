@@ -17,6 +17,7 @@ ignore = {
 }
 globals = {
     "Auctionator",
+    "TSM_API",
     "CreateFrame",
     "C_CurrencyInfo",
     "C_Item",
