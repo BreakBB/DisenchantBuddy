@@ -32,6 +32,14 @@ local sources = {
             return info and info.market
         end,
     },
+    {
+        isAvailable = function()
+            return DaylightUI ~= nil and DaylightUI.AuctionPrices ~= nil
+        end,
+        getPrice = function(itemId)
+            return (DaylightUI.AuctionPrices.Item(itemId))
+        end,
+    },
 }
 
 ---@return boolean

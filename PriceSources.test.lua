@@ -6,6 +6,7 @@ describe("PriceSources", function()
         _G.Auctionator = nil
         _G.TSM_API = nil
         _G.OEMarketInfo = nil
+        _G.DaylightUI = nil
         DisenchantBuddy = {}
         loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
     end)
@@ -114,6 +115,39 @@ describe("PriceSources", function()
             _G.TSM_API = { GetCustomPriceValue = function() return 5000 end }
 
             assert.are_same(5000, DisenchantBuddy.GetMaterialPrice(10940))
+        end)
+    end)
+
+    describe("Daylight UI", function()
+        before_each(function()
+            _G.DaylightUI = {
+                AuctionPrices = {
+                    Item = function(itemId)
+                        if itemId == 10940 then
+                            return 4200, 1700000000
+                        end
+                        return nil
+                    end,
+                },
+            }
+        end)
+
+        it("should be an available price source when the price table is published", function()
+            assert.is_true(DisenchantBuddy.IsPriceSourceAvailable())
+        end)
+
+        it("should not be available when the Auction House module is off", function()
+            _G.DaylightUI = {}
+
+            assert.is_false(DisenchantBuddy.IsPriceSourceAvailable())
+        end)
+
+        it("should return the price without the sighting time", function()
+            assert.are_same(4200, DisenchantBuddy.GetMaterialPrice(10940))
+        end)
+
+        it("should return nil for unknown items", function()
+            assert.is_nil(DisenchantBuddy.GetMaterialPrice(1))
         end)
     end)
 end)

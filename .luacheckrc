@@ -19,6 +19,7 @@ globals = {
     "Auctionator",
     "TSM_API",
     "OEMarketInfo",
+    "DaylightUI",
     "CreateFrame",
     "C_CurrencyInfo",
     "C_Item",
