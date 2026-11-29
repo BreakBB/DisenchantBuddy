@@ -25,4 +25,6 @@ DisenchantBuddy.L = {
     ["Show the Auctionator price of each material in the tooltip."] = "在滑鼠提示中顯示每種材料的 Auctionator 價格。",
     ["Show average price"] = "顯示平均價格",
     ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "在滑鼠提示中顯示基於 Auctionator 價格的平均分解價值。",
+    ["Hide tooltips without Enchanting"] = "沒有附魔時隱藏提示",
+    ["Hide the disenchant info while the character does not have the Enchanting profession."] = "當角色沒有附魔專業時，隱藏分解資訊。",
 }

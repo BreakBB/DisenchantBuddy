@@ -16,6 +16,7 @@ DisenchantBuddy.NotDisenchantableItems = {
     [20407] = true, -- Twilight Cultist Robe
     [20408] = true, -- Twilight Cultist Cowl
 }
+local DISENCHANT_SPELL_ID = 13262
 local notDisenchantableItems = DisenchantBuddy.NotDisenchantableItems
 
 ---@param tooltip GameTooltip
@@ -30,6 +31,10 @@ function DisenchantBuddy.OnTooltipSetItem(tooltip)
 	local modifier = DisenchantBuddy_Profile and DisenchantBuddy_Profile.Modifier
 
     if (not link) or tooltip:IsForbidden() or not DisenchantBuddy.IsModifierDown(modifier) then
+        return
+    end
+
+    if DisenchantBuddy_Profile.HideWithoutEnchanting and (not C_SpellBook.IsSpellKnown(DISENCHANT_SPELL_ID, Enum.SpellBookSpellBank.Player)) then
         return
     end
 

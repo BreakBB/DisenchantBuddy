@@ -44,6 +44,16 @@ local function CreateAuctionatorCheckbox(category, variable, key, name, tooltip)
     end)
 end
 
+local function GetHideWithoutEnchanting()
+    return DisenchantBuddy_Profile ~= nil and DisenchantBuddy_Profile.HideWithoutEnchanting == true
+end
+
+---@param value boolean
+local function SetHideWithoutEnchanting(value)
+    DisenchantBuddy_Profile = DisenchantBuddy_Profile or {}
+    DisenchantBuddy_Profile.HideWithoutEnchanting = value
+end
+
 ---@param mod string
 function DisenchantBuddy.IsModifierDown(mod)
     if mod == "SHIFT" then
@@ -64,6 +74,9 @@ function DisenchantBuddy.RegisterSettings()
         L["Show the Auctionator price of each material in the tooltip."])
     CreateAuctionatorCheckbox(category, "DISENCHANTBUDDY_SHOW_AVERAGE_PRICE", "ShowAveragePrice", L["Show average price"],
         L["Show the average disenchant value based on Auctionator prices in the tooltip."])
+    local hideSetting = Settings.RegisterProxySetting(category, "DISENCHANTBUDDY_HIDE_WITHOUT_ENCHANTING", Settings.VarType.Boolean,
+        L["Hide tooltips without Enchanting"], false, GetHideWithoutEnchanting, SetHideWithoutEnchanting)
+    Settings.CreateCheckbox(category, hideSetting, L["Hide the disenchant info while the character does not have the Enchanting profession."])
     local materialsCategory = Settings.RegisterCanvasLayoutSubcategory(category, DisenchantBuddy.CreateMaterialsOverviewFrame(), L["Materials"])
     Settings.RegisterAddOnCategory(category)
 

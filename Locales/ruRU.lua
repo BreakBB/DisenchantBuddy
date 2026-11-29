@@ -25,4 +25,6 @@ DisenchantBuddy.L = {
     ["Show the Auctionator price of each material in the tooltip."] = "Показывать цену Auctionator для каждого материала в подсказке.",
     ["Show average price"] = "Показывать среднюю цену",
     ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "Показывать среднюю стоимость распыления на основе цен Auctionator в подсказке.",
+    ["Hide tooltips without Enchanting"] = "Скрывать подсказки без Наложения чар",
+    ["Hide the disenchant info while the character does not have the Enchanting profession."] = "Скрывать информацию о распылении, пока у персонажа нет профессии «Наложение чар».",
 }

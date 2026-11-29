@@ -25,4 +25,6 @@ DisenchantBuddy.L = {
     ["Show the Auctionator price of each material in the tooltip."] = "Zeigt den Auctionator-Preis jedes Materials im Tooltip an.",
     ["Show average price"] = "Durchschnittspreis anzeigen",
     ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "Zeigt den durchschnittlichen Entzauberungswert basierend auf Auctionator-Preisen im Tooltip an.",
+    ["Hide tooltips without Enchanting"] = "Tooltips ohne Verzauberkunst ausblenden",
+    ["Hide the disenchant info while the character does not have the Enchanting profession."] = "Blendet die Entzauberungsinfos aus, solange der Charakter den Beruf Verzauberkunst nicht beherrscht.",
 }

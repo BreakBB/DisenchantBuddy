@@ -42,6 +42,8 @@ describe("DisenchantBuddy", function()
             HookScript = spy.new(function() end),
         }
         _G.TooltipDataProcessor = nil
+        _G.DisenchantBuddy_Profile = nil
+        _G.C_SpellBook = nil
         gameTooltipMock = _G.GameTooltip
 
         DisenchantBuddy = {L = {}, CreateMaterialsOverviewFrame = function() return {} end}
@@ -210,6 +212,42 @@ describe("DisenchantBuddy", function()
             assert.spy(DisenchantBuddy.AddMaterialInfo).was.called_with(gameTooltipMock, 1234)
             assert.spy(DisenchantBuddy.AddDisenchantInfo)
                 .was.called_with(gameTooltipMock, "|cff1eff00|Hitem:1234::::::::21::::::::|h[Some Item]|h|r")
+        end)
+
+        describe("when hiding tooltips without Enchanting", function()
+            before_each(function()
+                gameTooltipMock.GetItem = spy.new(function()
+                    return nil, "|cff1eff00|Hitem:1234::::::::21::::::::|h[Some Item]|h|r"
+                end)
+                _G.DisenchantBuddy_Profile = { HideWithoutEnchanting = true }
+            end)
+
+            it("should not show when the character cannot disenchant", function()
+                _G.C_SpellBook = { IsSpellKnown = spy.new(function() return false end) }
+
+                DisenchantBuddy.OnTooltipSetItem(gameTooltipMock)
+
+                assert.spy(_G.C_SpellBook.IsSpellKnown).was.called_with(13262, Enum.SpellBookSpellBank.Player)
+                assert.spy(DisenchantBuddy.AddDisenchantInfo).was.not_called()
+                assert.spy(DisenchantBuddy.AddMaterialInfo).was.not_called()
+            end)
+
+            it("should show when the character can disenchant", function()
+                _G.C_SpellBook = { IsSpellKnown = spy.new(function() return true end) }
+
+                DisenchantBuddy.OnTooltipSetItem(gameTooltipMock)
+
+                assert.spy(DisenchantBuddy.AddDisenchantInfo).was.called()
+            end)
+
+            it("should show when the setting is off", function()
+                _G.C_SpellBook = { IsSpellKnown = spy.new(function() return false end) }
+                _G.DisenchantBuddy_Profile = {}
+
+                DisenchantBuddy.OnTooltipSetItem(gameTooltipMock)
+
+                assert.spy(DisenchantBuddy.AddDisenchantInfo).was.called()
+            end)
         end)
 
         it("should not show tooltip for Lesser Magic Wand", function()
