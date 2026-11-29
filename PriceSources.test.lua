@@ -5,6 +5,7 @@ describe("PriceSources", function()
     before_each(function()
         _G.Auctionator = nil
         _G.TSM_API = nil
+        _G.OEMarketInfo = nil
         DisenchantBuddy = {}
         loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
     end)
@@ -73,6 +74,46 @@ describe("PriceSources", function()
             }
 
             assert.are_same(10000, DisenchantBuddy.GetMaterialPrice(10940))
+        end)
+    end)
+
+    describe("Oribos Exchange", function()
+        before_each(function()
+            _G.OEMarketInfo = function(item)
+                if item == 0 then
+                    return true
+                end
+                if item == 10940 then
+                    return { market = 7500, region = 8000 }
+                end
+                return {}
+            end
+        end)
+
+        it("should be an available price source when its data is loaded", function()
+            assert.is_true(DisenchantBuddy.IsPriceSourceAvailable())
+        end)
+
+        it("should not be available when no market data is loaded", function()
+            _G.OEMarketInfo = function()
+                return false
+            end
+
+            assert.is_false(DisenchantBuddy.IsPriceSourceAvailable())
+        end)
+
+        it("should return the market price", function()
+            assert.are_same(7500, DisenchantBuddy.GetMaterialPrice(10940))
+        end)
+
+        it("should return nil for unknown items", function()
+            assert.is_nil(DisenchantBuddy.GetMaterialPrice(1))
+        end)
+
+        it("should prefer TradeSkillMaster over Oribos Exchange", function()
+            _G.TSM_API = { GetCustomPriceValue = function() return 5000 end }
+
+            assert.are_same(5000, DisenchantBuddy.GetMaterialPrice(10940))
         end)
     end)
 end)
