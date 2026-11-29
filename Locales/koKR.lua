@@ -25,4 +25,6 @@ DisenchantBuddy.L = {
     ["Show the Auctionator price of each material in the tooltip."] = "툴팁에 각 재료의 Auctionator 가격을 표시합니다.",
     ["Show average price"] = "평균 가격 표시",
     ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "툴팁에 Auctionator 가격을 기준으로 한 평균 마력 추출 가치를 표시합니다.",
+    ["Hide tooltips without Enchanting"] = "마법부여 없으면 툴팁 숨기기",
+    ["Hide the disenchant info while the character does not have the Enchanting profession."] = "캐릭터가 마법부여 전문 기술이 없으면 마력 추출 정보를 숨깁니다.",
 }

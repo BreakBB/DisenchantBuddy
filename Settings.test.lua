@@ -147,6 +147,26 @@ describe("Settings", function()
         end)
     end
 
+    describe("DISENCHANTBUDDY_HIDE_WITHOUT_ENCHANTING", function()
+        local variable = "DISENCHANTBUDDY_HIDE_WITHOUT_ENCHANTING"
+
+        it("should default to disabled", function()
+            load()
+
+            assert.is_false(proxySettings[variable].default)
+            assert.is_false(proxySettings[variable].getValue())
+        end)
+
+        it("should read and write the value in the profile", function()
+            load()
+
+            proxySettings[variable].setValue(true)
+
+            assert.is_true(_G.DisenchantBuddy_Profile.HideWithoutEnchanting)
+            assert.is_true(proxySettings[variable].getValue())
+        end)
+    end)
+
     describe("IsModifierDown", function()
         before_each(load)
 

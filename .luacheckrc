@@ -35,6 +35,7 @@ globals = {
     "GetItemIcon",
     "HandleModifiedItemClick",
     "ITEM_QUALITY_COLORS",
+    "C_SpellBook",
     "GetItemQualityColor",
     "GetLocale",
     "HIGHLIGHT_FONT_COLOR_CODE",
