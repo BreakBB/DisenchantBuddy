@@ -46,7 +46,7 @@ describe("DisenchantBuddy", function()
         _G.C_SpellBook = nil
         gameTooltipMock = _G.GameTooltip
 
-        DisenchantBuddy = {L = {}, CreateMaterialsOverviewFrame = function() return {} end}
+        DisenchantBuddy = {L = setmetatable({["Supported addons: %s"] = "%s"}, {__index = function() return "" end}), CreateMaterialsOverviewFrame = function() return {} end}
         _G.Settings = {
             VarType = {String = "string", Boolean = "boolean"},
             RegisterVerticalLayoutCategory = function() return {GetID = function() return 1 end} end,
@@ -57,6 +57,7 @@ describe("DisenchantBuddy", function()
             RegisterAddOnCategory = function() end,
         }
         -- We use `loadfile` over `require` to be able to hand in our own environment
+        loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("Settings.lua")("DisenchantBuddy", DisenchantBuddy)
         loadfile("Materials.lua")("DisenchantBuddy", DisenchantBuddy)
         DisenchantBuddy.AddDisenchantInfo = spy.new(function() end)

@@ -16,6 +16,10 @@ describe("PriceSources", function()
         assert.is_nil(DisenchantBuddy.GetMaterialPrice(10940))
     end)
 
+    it("should list the names of all supported addons", function()
+        assert.are_same({"Auctionator", "TradeSkillMaster", "Oribos Exchange", "Daylight UI"}, DisenchantBuddy.GetPriceSourceNames())
+    end)
+
     describe("Auctionator", function()
         before_each(function()
             _G.Auctionator = {

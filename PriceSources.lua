@@ -2,12 +2,14 @@
 local DisenchantBuddy = select(2, ...)
 
 ---@class PriceSource
+---@field name string
 ---@field isAvailable fun(): boolean
 ---@field getPrice fun(itemId: ItemId): number?
 
 ---@type PriceSource[]
 local sources = {
     {
+        name = "Auctionator",
         isAvailable = function()
             return Auctionator ~= nil
         end,
@@ -16,6 +18,7 @@ local sources = {
         end,
     },
     {
+        name = "TradeSkillMaster",
         isAvailable = function()
             return TSM_API ~= nil
         end,
@@ -24,6 +27,7 @@ local sources = {
         end,
     },
     {
+        name = "Oribos Exchange",
         isAvailable = function()
             return OEMarketInfo ~= nil and OEMarketInfo(0)
         end,
@@ -33,6 +37,7 @@ local sources = {
         end,
     },
     {
+        name = "Daylight UI",
         isAvailable = function()
             return DaylightUI ~= nil and DaylightUI.AuctionPrices ~= nil
         end,
@@ -41,6 +46,15 @@ local sources = {
         end,
     },
 }
+
+---@return string[]
+function DisenchantBuddy.GetPriceSourceNames()
+    local names = {}
+    for _, source in ipairs(sources) do
+        names[#names + 1] = source.name
+    end
+    return names
+end
 
 ---@return boolean
 function DisenchantBuddy.IsPriceSourceAvailable()

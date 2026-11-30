@@ -18,9 +18,10 @@ describe("Settings", function()
                 ["Materials"] = "Materials",
                 ["Only show disenchant info while this key is held down."] = "Tooltip",
                 ["Show prices per material"] = "Show prices per material",
-                ["Show the Auctionator price of each material in the tooltip."] = "Material price tooltip",
+                ["Show the price of each material in the tooltip."] = "Material price tooltip",
+                ["Supported addons: %s"] = "Supported: %s",
                 ["Show average price"] = "Show average price",
-                ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "Average price tooltip",
+                ["Show the average disenchant value based on material prices in the tooltip."] = "Average price tooltip",
             }
         }
         loadfile("PriceSources.lua")("DisenchantBuddy", DisenchantBuddy)
@@ -53,8 +54,9 @@ describe("Settings", function()
                 end
                 return variable
             end),
-            CreateCheckbox = spy.new(function(_, setting)
+            CreateCheckbox = spy.new(function(_, setting, tooltip)
                 local initializer = {
+                    tooltip = tooltip,
                     AddModifyPredicate = function(self, predicate) self.predicate = predicate end,
                 }
                 checkboxes[setting] = initializer
@@ -133,13 +135,20 @@ describe("Settings", function()
                 assert.is_false(proxySettings[case.variable].getValue())
             end)
 
-            it("should be disabled when Auctionator is not installed", function()
+            it("should list the supported addons in the tooltip", function()
+                load()
+
+                local expected = "Supported: " .. table.concat(DisenchantBuddy.GetPriceSourceNames(), ", ")
+                assert.is_true(checkboxes[case.variable].tooltip:find(expected, 1, true) ~= nil)
+            end)
+
+            it("should be disabled when no price addon is installed", function()
                 load()
 
                 assert.is_false(checkboxes[case.variable].predicate())
             end)
 
-            it("should be enabled when Auctionator is installed", function()
+            it("should be enabled when a price addon is installed", function()
                 load()
                 _G.Auctionator = {}
 

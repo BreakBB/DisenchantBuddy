@@ -6,7 +6,14 @@
 Disenchant Buddy is a lightweight World of Warcraft addon that displays disenchant results on item tooltips.
 It helps players to quickly see what materials they can expect to receive from disenchanting an item.
 
-When [Auctionator](https://github.com/Auctionator/Auctionator) is installed, then Disenchant Buddy will also show the auction prices for the materials.
+When one of the following addons is installed, Disenchant Buddy will also show the auction prices for the materials:
+
+- [Auctionator](https://github.com/Auctionator/Auctionator)
+- [TradeSkillMaster](https://www.tradeskillmaster.com/) (AuctionDB market value)
+- [Oribos Exchange](https://www.curseforge.com/wow/addons/oribos-exchange) (market value)
+- [Daylight UI](https://www.curseforge.com/wow/addons/daylightui) Auction House module
+
+If several are installed, the first one in this list that knows the item is used.
 
 ## Slash commands
 

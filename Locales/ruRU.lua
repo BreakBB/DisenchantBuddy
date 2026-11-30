@@ -22,9 +22,10 @@ DisenchantBuddy.L = {
     ["Created Auctionator shopping list: %s"] = "Создан список покупок Auctionator: %s",
     ["No item sources left after excluding low-chance results."] = "После исключения результатов с низким шансом предметов не осталось.",
     ["Show prices per material"] = "Показывать цену каждого материала",
-    ["Show the Auctionator price of each material in the tooltip."] = "Показывать цену Auctionator для каждого материала в подсказке.",
+    ["Show the price of each material in the tooltip."] = "Показывать цену каждого материала в подсказке.",
     ["Show average price"] = "Показывать среднюю цену",
-    ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "Показывать среднюю стоимость распыления на основе цен Auctionator в подсказке.",
+    ["Show the average disenchant value based on material prices in the tooltip."] = "Показывать среднюю стоимость распыления на основе цен материалов в подсказке.",
     ["Hide tooltips without Enchanting"] = "Скрывать подсказки без Наложения чар",
     ["Hide the disenchant info while the character does not have the Enchanting profession."] = "Скрывать информацию о распылении, пока у персонажа нет профессии «Наложение чар».",
+    ["Supported addons: %s"] = "Поддерживаемые аддоны: %s",
 }

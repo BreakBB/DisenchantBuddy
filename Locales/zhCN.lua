@@ -22,9 +22,10 @@ DisenchantBuddy.L = {
     ["Created Auctionator shopping list: %s"] = "已创建Auctionator购物清单：%s",
     ["No item sources left after excluding low-chance results."] = "排除低概率结果后没有剩余物品。",
     ["Show prices per material"] = "显示每种材料的价格",
-    ["Show the Auctionator price of each material in the tooltip."] = "在鼠标提示中显示每种材料的 Auctionator 价格。",
+    ["Show the price of each material in the tooltip."] = "在鼠标提示中显示每种材料的价格。",
     ["Show average price"] = "显示平均价格",
-    ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "在鼠标提示中显示基于 Auctionator 价格的平均分解价值。",
+    ["Show the average disenchant value based on material prices in the tooltip."] = "在鼠标提示中显示基于材料价格的平均分解价值。",
     ["Hide tooltips without Enchanting"] = "没有附魔时隐藏提示",
     ["Hide the disenchant info while the character does not have the Enchanting profession."] = "当角色没有附魔专业时，隐藏分解信息。",
+    ["Supported addons: %s"] = "支持的插件：%s",
 }

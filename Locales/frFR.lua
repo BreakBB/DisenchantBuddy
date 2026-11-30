@@ -22,9 +22,10 @@ DisenchantBuddy.L = {
     ["Created Auctionator shopping list: %s"] = "Liste d'achats Auctionator créée : %s",
     ["No item sources left after excluding low-chance results."] = "Aucun objet restant après l'exclusion des résultats à faible probabilité.",
     ["Show prices per material"] = "Afficher les prix par matériau",
-    ["Show the Auctionator price of each material in the tooltip."] = "Affiche le prix Auctionator de chaque matériau dans l'infobulle.",
+    ["Show the price of each material in the tooltip."] = "Affiche le prix de chaque matériau dans l'infobulle.",
     ["Show average price"] = "Afficher le prix moyen",
-    ["Show the average disenchant value based on Auctionator prices in the tooltip."] = "Affiche la valeur moyenne de désenchantement basée sur les prix Auctionator dans l'infobulle.",
+    ["Show the average disenchant value based on material prices in the tooltip."] = "Affiche la valeur moyenne de désenchantement basée sur les prix des matériaux dans l'infobulle.",
     ["Hide tooltips without Enchanting"] = "Masquer les infobulles sans Enchantement",
     ["Hide the disenchant info while the character does not have the Enchanting profession."] = "Masque les infos de désenchantement tant que le personnage n'a pas la profession Enchantement.",
+    ["Supported addons: %s"] = "Addons pris en charge : %s",
 }
