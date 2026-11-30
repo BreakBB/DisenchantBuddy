@@ -6,6 +6,9 @@ local DisenchantBuddy = select(2, ...)
 ---@field isAvailable fun(): boolean
 ---@field getPrice fun(itemId: ItemId): number?
 
+-- OEMarketInfo only fills a result table that is passed in
+local oribosInfo = {}
+
 ---@type PriceSource[]
 local sources = {
     {
@@ -32,7 +35,7 @@ local sources = {
             return OEMarketInfo ~= nil and OEMarketInfo(0)
         end,
         getPrice = function(itemId)
-            local info = OEMarketInfo(itemId)
+            local info = OEMarketInfo(itemId, oribosInfo)
             if info and info.market and info.market > 0 then
                 return info.market
             end
