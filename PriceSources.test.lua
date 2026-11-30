@@ -84,14 +84,21 @@ describe("PriceSources", function()
 
     describe("Oribos Exchange", function()
         before_each(function()
-            _G.OEMarketInfo = function(item)
+            -- Like the real API, results are only returned when a table is passed in
+            _G.OEMarketInfo = function(item, tr)
                 if item == 0 then
                     return true
                 end
-                if item == 10940 then
-                    return { market = 7500, region = 8000 }
+                if tr then
+                    for key in pairs(tr) do
+                        tr[key] = nil
+                    end
                 end
-                return {}
+                if tr and item == 10940 then
+                    tr.market = 7500
+                    tr.region = 8000
+                end
+                return tr
             end
         end)
 
