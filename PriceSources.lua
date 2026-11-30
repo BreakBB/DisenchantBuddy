@@ -33,7 +33,10 @@ local sources = {
         end,
         getPrice = function(itemId)
             local info = OEMarketInfo(itemId)
-            return info and info.market
+            if info and info.market and info.market > 0 then
+                return info.market
+            end
+            return nil
         end,
     },
     {

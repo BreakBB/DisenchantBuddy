@@ -115,6 +115,18 @@ describe("PriceSources", function()
             assert.is_nil(DisenchantBuddy.GetMaterialPrice(1))
         end)
 
+        it("should fall through to Daylight UI when the market price is zero", function()
+            _G.OEMarketInfo = function(item)
+                if item == 0 then
+                    return true
+                end
+                return { market = 0 }
+            end
+            _G.DaylightUI = { AuctionPrices = { Item = function() return 1234 end } }
+
+            assert.are_same(1234, DisenchantBuddy.GetMaterialPrice(10940))
+        end)
+
         it("should prefer TradeSkillMaster over Oribos Exchange", function()
             _G.TSM_API = { GetCustomPriceValue = function() return 5000 end }
 
