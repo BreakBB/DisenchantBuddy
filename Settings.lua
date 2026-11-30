@@ -27,7 +27,7 @@ end
 ---@param key string
 ---@param name string
 ---@param tooltip string
-local function CreateAuctionatorCheckbox(category, variable, key, name, tooltip)
+local function CreatePriceCheckbox(category, variable, key, name, tooltip)
     local function GetValue()
         return (not DisenchantBuddy_Profile) or DisenchantBuddy_Profile[key] ~= false
     end
@@ -70,10 +70,11 @@ function DisenchantBuddy.RegisterSettings()
     local category = Settings.RegisterVerticalLayoutCategory("Disenchant Buddy")
     local setting = Settings.RegisterProxySetting(category, "DISENCHANTBUDDY_MODIFIER", Settings.VarType.String, L["Modifier"], "OFF", GetModifier, SetModifier)
     Settings.CreateDropdown(category, setting, GetModifierOptions, L["Only show disenchant info while this key is held down."])
-    CreateAuctionatorCheckbox(category, "DISENCHANTBUDDY_SHOW_MATERIAL_PRICES", "ShowMaterialPrices", L["Show prices per material"],
-        L["Show the Auctionator price of each material in the tooltip."])
-    CreateAuctionatorCheckbox(category, "DISENCHANTBUDDY_SHOW_AVERAGE_PRICE", "ShowAveragePrice", L["Show average price"],
-        L["Show the average disenchant value based on Auctionator prices in the tooltip."])
+    local supportedAddons = L["Supported addons: %s"]:format(table.concat(DisenchantBuddy.GetPriceSourceNames(), ", "))
+    CreatePriceCheckbox(category, "DISENCHANTBUDDY_SHOW_MATERIAL_PRICES", "ShowMaterialPrices", L["Show prices per material"],
+        L["Show the price of each material in the tooltip."] .. "\n\n" .. supportedAddons)
+    CreatePriceCheckbox(category, "DISENCHANTBUDDY_SHOW_AVERAGE_PRICE", "ShowAveragePrice", L["Show average price"],
+        L["Show the average disenchant value based on material prices in the tooltip."] .. "\n\n" .. supportedAddons)
     local hideSetting = Settings.RegisterProxySetting(category, "DISENCHANTBUDDY_HIDE_WITHOUT_ENCHANTING", Settings.VarType.Boolean,
         L["Hide tooltips without Enchanting"], false, GetHideWithoutEnchanting, SetHideWithoutEnchanting)
     Settings.CreateCheckbox(category, hideSetting, L["Hide the disenchant info while the character does not have the Enchanting profession."])
