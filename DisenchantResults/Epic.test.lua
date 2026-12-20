@@ -177,6 +177,13 @@ describe("GetMaterialsForEpicItem", function()
         assert.are_same({{itemId = Materials.VOID_CRYSTAL, probability = 100, minQuantity = 1, maxQuantity = 2}}, results)
     end)
 
+    it("should return a single Nexus Crystal for level 80 items on WoW: Forever", function()
+        DisenchantBuddy.IsForever = true
+        local results = GetMaterialsForEpicItem(80)
+
+        assert.are_same({{itemId = Materials.NEXUS_CRYSTAL, probability = 100, minQuantity = 1, maxQuantity = 1}}, results)
+    end)
+
     it("should return correct results for level 100 SoD items", function()
         DisenchantBuddy.IsSoD = true
         local results = GetMaterialsForEpicItem(100)
